@@ -10,6 +10,8 @@ interface LazyImageProps {
   priority?: boolean;
   aspectRatio?: string;
   objectFit?: 'cover' | 'contain' | 'fill' | 'none' | 'scale-down';
+  onLoad?: () => void;
+  onError?: () => void;
 }
 
 export default function LazyImage({
@@ -22,6 +24,8 @@ export default function LazyImage({
   priority = false,
   aspectRatio,
   objectFit = 'cover',
+  onLoad,
+  onError,
 }: LazyImageProps) {
   const [loaded, setLoaded] = useState(false);
   const [inView, setInView] = useState(priority);
@@ -69,8 +73,14 @@ export default function LazyImage({
           height={height}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
-          onLoad={() => setLoaded(true)}
-          onError={() => setLoaded(true)}
+          onLoad={() => {
+            setLoaded(true);
+            onLoad?.();
+          }}
+          onError={() => {
+            setLoaded(true);
+            onError?.();
+          }}
           className={`transition-opacity duration-500 ${
             loaded ? 'opacity-100' : 'opacity-0'
           } ${className}`}

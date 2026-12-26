@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import LazyImage from '@/components/LazyImage';
+import { Skeleton } from '@/components/ui/skeleton';
 import Seo from '@/components/Seo';
 import { PAGE_SEO } from '@/lib/seo';
 
@@ -49,6 +50,32 @@ const FILTERS = [
 ];
 
 const meta = PAGE_SEO.work;
+
+function ProjectImage({ project }: { project: (typeof PROJECTS)[number] }) {
+  const [loaded, setLoaded] = useState(false);
+
+  return (
+    <>
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 z-10 transition-opacity duration-500 ${
+          loaded ? 'pointer-events-none opacity-0' : ''
+        }`}
+      >
+        <Skeleton className="h-full w-full rounded-none" />
+      </div>
+      <LazyImage
+        src={project.image}
+        alt={`${project.title} screenshot`}
+        className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.025] motion-reduce:transform-none"
+        wrapperClassName="absolute inset-0"
+        objectFit="cover"
+        onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
+      />
+    </>
+  );
+}
 
 export default function WorkPage() {
   const reduced = useReducedMotion();
@@ -108,13 +135,7 @@ export default function WorkPage() {
                   >
                     <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)]">
                       {project.image ? (
-                        <LazyImage
-                          src={project.image}
-                          alt={`${project.title} screenshot`}
-                          className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.025] motion-reduce:transform-none"
-                          wrapperClassName="absolute inset-0"
-                          objectFit="cover"
-                        />
+                        <ProjectImage project={project} />
                       ) : (
                         <span className="absolute inset-0 flex items-center justify-center text-sm text-[var(--text-faint)]">
                           {project.title}
