@@ -11,27 +11,26 @@ const PixelBlastBackground = lazy(() => import('@/components/home/WorkGridBackgr
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const PROJECTS = [
   {
-    title: "Admin Panel",
-    image: "/projects/pannel.png",
-    category: "Dashboard UI",
-    year: "2026",
-    url: "https://adminn-silk.vercel.app",
+    title: 'Caveman',
+    image: '/projects/caveman.png',
+    category: 'SaaS',
+    year: '2026',
+    url: 'https://caveman.runs-on.dev/',
   },
   {
-    title: "Neeraj Dental",
-    image: "/projects/neerajdental.png",
-    category: "Healthcare SaaS",
-    year: "2026",
-    url: "https://neeraj-dental-clnc.vercel.app",
+    title: 'Chartered Solution',
+    image: '/projects/ca.png',
+    category: 'CA',
+    year: '2026',
+    url: 'https://www.charteredsolution.com/',
   },
   {
-    title: "Grog",
-    image: "/projects/grog.png",
-    category: "Product",
-    year: "2026",
-    url: "https://grog-brown.vercel.app/",
+    title: 'Admin Panel',
+    image: '/projects/pannel.png',
+    category: 'Dashboard design',
+    year: '2026',
+    url: 'https://adminn-silk.vercel.app',
   },
-
 ];
 
 const ParticleCard = ({
@@ -304,10 +303,10 @@ export default function WorkGrid() {
 
           <Link
             to="/work"
-            className="flex items-center gap-2 text-sm transition-colors duration-300 group"
-            style={{ color: '#4a4a4a' }}
-            onMouseEnter={e => (e.currentTarget.style.color = '#f0ece4')}
-            onMouseLeave={e => (e.currentTarget.style.color = '#4a4a4a')}
+            className="flex items-center gap-2 text-md transition-colors duration-300 group"
+            style={{ color: '#f0f9b9' }}
+            onMouseEnter={e => (e.currentTarget.style.color = '#e5ffbc')}
+            onMouseLeave={e => (e.currentTarget.style.color = '#ffffff')}
           >
             View all work
             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
