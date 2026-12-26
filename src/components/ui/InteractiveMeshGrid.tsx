@@ -276,7 +276,7 @@ export default function InteractiveMeshGrid({ className, style }: InteractiveMes
       const parent = canvas.parentElement;
       if (!parent) return;
 
-      const rect = parent.getBoundingClientRect();
+      const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       canvas.width = rect.width * dpr;
@@ -348,6 +348,8 @@ export default function InteractiveMeshGrid({ className, style }: InteractiveMes
     if (canvas.parentElement) {
       resizeObserver.observe(canvas.parentElement);
     }
+    resizeObserver.observe(canvas);
+    window.addEventListener('resize', resize);
 
     // Viewport Intersector: Pauses calculations when element scrolls away
     const intersectionObserver = new IntersectionObserver(
@@ -426,6 +428,7 @@ export default function InteractiveMeshGrid({ className, style }: InteractiveMes
     return () => {
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
+      window.removeEventListener('resize', resize);
       if (frameRef.current) {
         cancelAnimationFrame(frameRef.current);
       }

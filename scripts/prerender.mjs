@@ -8,7 +8,7 @@ import puppeteer from "puppeteer";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const staticDir = path.join(__dirname, "..", "dist");
 const PORT = 4173;
-const ROUTES = ["/", "/about", "/contact", "/privacy", "/terms"];
+const ROUTES = ["/", "/about", "/contact", "/work", "/privacy", "/terms"];
 
 
 const spaShell = fs.readFileSync(path.join(staticDir, "index.html"), "utf8");

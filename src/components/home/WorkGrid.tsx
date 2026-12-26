@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { useRef, useEffect, useCallback, lazy, Suspense } from 'react';
 import gsap from 'gsap';
+import { Link } from 'react-router-dom';
 import LazyImage from '@/components/LazyImage';
 
 const PixelBlastBackground = lazy(() => import('@/components/home/WorkGridBackground'));
@@ -14,23 +15,23 @@ const PROJECTS = [
     image: "/projects/pannel.png",
     category: "Dashboard UI",
     year: "2026",
-    url: "https://adminn-silk.vercel.app", 
+    url: "https://adminn-silk.vercel.app",
   },
   {
     title: "Neeraj Dental",
     image: "/projects/neerajdental.png",
     category: "Healthcare SaaS",
     year: "2026",
-    url: "https://neeraj-dental-clnc.vercel.app", 
+    url: "https://neeraj-dental-clnc.vercel.app",
   },
   {
     title: "Grog",
     image: "/projects/grog.png",
     category: "Product",
-    year: "2026", 
-    url: "https://grog-brown.vercel.app/",   
+    year: "2026",
+    url: "https://grog-brown.vercel.app/",
   },
-  
+
 ];
 
 const ParticleCard = ({
@@ -301,8 +302,8 @@ export default function WorkGrid() {
             </h2>
           </div>
 
-          <a
-            href="#"
+          <Link
+            to="/work"
             className="flex items-center gap-2 text-sm transition-colors duration-300 group"
             style={{ color: '#4a4a4a' }}
             onMouseEnter={e => (e.currentTarget.style.color = '#f0ece4')}
@@ -310,7 +311,7 @@ export default function WorkGrid() {
           >
             View all work
             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-          </a>
+          </Link>
         </motion.div>
 
         {/* Cards grid */}

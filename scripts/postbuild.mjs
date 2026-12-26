@@ -10,7 +10,7 @@ import { spawn } from "child_process";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const staticDir = path.join(__dirname, "..", "dist");
-const SPA_ROUTES = ["/about", "/contact", "/privacy", "/terms"];
+const SPA_ROUTES = ["/about", "/contact", "/work", "/privacy", "/terms"];
 
 function copySpaFallbacks() {
   const indexPath = path.join(staticDir, "index.html");

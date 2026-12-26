@@ -23,7 +23,7 @@ export const ORGANIZATION_SCHEMA = {
   },
 } as const;
 
-export type PageSeoKey = 'home' | 'about' | 'contact' | 'privacy' | 'terms' | 'notFound';
+export type PageSeoKey = 'home' | 'about' | 'contact' | 'work' | 'privacy' | 'terms' | 'notFound';
 
 export const PAGE_SEO: Record<
   PageSeoKey,
@@ -46,6 +46,12 @@ export const PAGE_SEO: Record<
     description:
       'Start a project with BuiltStack. Tell us about your product, timeline, and budget - we reply within one business day.',
     path: '/contact',
+  },
+  work: {
+    title: 'Selected Work - BuiltStack',
+    description:
+      'Explore selected digital products, dashboards, and experiences designed and built by BuiltStack.',
+    path: '/work',
   },
   privacy: {
     title: 'Privacy Policy - BuiltStack',

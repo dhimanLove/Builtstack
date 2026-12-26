@@ -104,7 +104,8 @@ export default function Navbar() {
 
     const handleNavClick = (e: React.MouseEvent, link: string) => {
         e.preventDefault();
-        if (link === "About") navigate("/about");
+        if (link === "Work") navigate("/work");
+        else if (link === "About") navigate("/about");
         else if (link === "Contact") navigate("/contact");
         else if (location.pathname !== "/") navigate(`/#${link.toLowerCase()}`);
         else scrollToSection(link.toLowerCase());
@@ -356,7 +357,7 @@ export default function Navbar() {
                             {NAV_LINKS.map((link, i) => (
                                 <motion.a
                                     key={link}
-                                    href={`#${link.toLowerCase()}`}
+                                    href={link === 'Work' ? '/work' : `#${link.toLowerCase()}`}
                                     className="flex items-center justify-between py-5 border-b group"
                                     style={{ borderColor: 'var(--nav-border, rgba(255,255,255,0.07))' }}
                                     initial={{ opacity: 0, x: -24 }}

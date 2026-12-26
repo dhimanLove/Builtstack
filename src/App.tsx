@@ -14,6 +14,7 @@ import ContactPage from "./pages/Contact";
 import PrivacyPage from "./pages/Privacy";
 import TermsPage from "./pages/Terms";
 import NotFound from "./pages/NotFound.tsx";
+import WorkPage from "./components/work";
 
 const queryClient = new QueryClient();
 
@@ -29,6 +30,7 @@ const AppShell = () => {
         <Route path="/" element={<Index />} />
 
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/work" element={<WorkPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="*" element={<NotFound />} />

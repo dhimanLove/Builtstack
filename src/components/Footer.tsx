@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 const PAGE_LINKS = [
-  { label: 'Work', href: '/#work' },
+  { label: 'Work', href: '/work' },
   { label: 'Services', href: '/#services' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
